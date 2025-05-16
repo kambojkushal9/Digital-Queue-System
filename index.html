@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Queue System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js"></script>
+</head>
+<body>
+    <canvas id="queueBackground"></canvas>
+
+
+    <div class="app-container">
+        <div class="background-animation"></div>
+        
+
+        
+        <!-- Header Section -->
+        <header>
+            <div class="typewriter">
+                <h1>Digital Queue System</h1>
+            </div>
+            <p class="subtitle">For Local Shops</p>
+        </header>
+
+        <!-- Main Content Section -->
+        <main>
+            <!-- Customer Token Request Section -->
+            <section class="customer-section">
+                <div class="card user-input-card">
+                    <h2><i class="fas fa-ticket-alt"></i> Get Your Token</h2>
+                    <div class="form-group">
+                        <label for="service-select">Select Service:</label>
+                        <select id="service-select" required>
+                            <option value="" disabled selected>Choose a service...</option>
+                            <option value="Clinic">Medical Clinic</option>
+                            <option value="Salon">Beauty Salon</option>
+                            <option value="Grocery">Grocery Pickup</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Pharmacy">Pharmacy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-name">Your Name :</label>
+                        <input type="text" id="customer-name" placeholder="Enter your name">
+                    </div>
+                    <button id="get-token-btn" class="btn primary-btn">
+                        <i class="fas fa-plus-circle"></i> Get Token
+                    </button>
+                </div>
+
+                <!-- Your Token Card -->
+                <div class="card your-token-card hidden" id="your-token-section">
+                    <h2><i class="fas fa-user-check"></i> Your Active Token</h2>
+                    <div class="token-display">
+                        <div class="token-number" id="your-token-number">-</div>
+                        <div class="token-service" id="your-token-service">-</div>
+                        <div class="token-name" id="your-token-name">-</div>
+                    </div>
+                    <div class="token-status">
+                        <p>Position in Queue: <span id="token-position">-</span></p>
+                        <p>Estimated Wait Time: <span id="estimated-time">-</span></p>
+                    </div>
+                    <button id="cancel-token-btn" class="btn danger-btn">
+                        <i class="fas fa-times-circle"></i> Cancel My Token
+                    </button>
+                </div>
+            </section>
+
+            <!-- Queue Display Section -->
+            <section class="queue-display-section">
+                <div class="card">
+                    <h2><i class="fas fa-list-ol"></i> Live Queue Status</h2>
+                    
+                    <div class="now-serving">
+                        <h3>Now Serving</h3>
+                        <div class="now-serving-container" id="now-serving-container">
+                            <div class="empty-state">No active tokens</div>
+                        </div>
+                    </div>
+                    
+                    <div class="queue-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-service="all">All Queues</button>
+                            <button class="tab-btn" data-service="Clinic">Clinic</button>
+                            <button class="tab-btn" data-service="Salon">Salon</button>
+                            <button class="tab-btn" data-service="Grocery">Grocery</button>
+                            <button class="tab-btn" data-service="Bakery">Bakery</button>
+                            <button class="tab-btn" data-service="Pharmacy">Pharmacy</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div class="queue-list" id="queue-list">
+                                <div class="empty-state">Queue is empty</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Admin Section -->
+        <section class="admin-section">
+            <div class="card admin-card">
+                <div class="admin-header">
+                    <h2><i class="fas fa-user-cog"></i> Staff Controls</h2>
+                    <button id="toggle-admin-btn" class="btn toggle-btn">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                
+                <div class="admin-content hidden" id="admin-content">
+                    <div class="admin-actions">
+                        <div class="form-group">
+                            <label for="admin-service-select">Service Queue:</label>
+                            <select id="admin-service-select">
+                                <option value="Clinic">Medical Clinic</option>
+                                <option value="Salon">Beauty Salon</option>
+                                <option value="Grocery">Grocery Pickup</option>
+                                <option value="Bakery">Bakery</option>
+                                <option value="Pharmacy">Pharmacy</option>
+                            </select>
+                        </div>
+                        
+                        <div class="admin-buttons">
+                            <button id="call-next-btn" class="btn success-btn">
+                                <i class="fas fa-bullhorn"></i> Call Next
+                            </button>
+                            <button id="reset-queue-btn" class="btn warning-btn">
+                                <i class="fas fa-sync-alt"></i> Reset Queue
+                            </button>
+                            <button id="reset-all-btn" class="btn danger-btn">
+                                <i class="fas fa-trash-alt"></i> Reset All Queues
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Waiting:</span>
+                            <span class="stat-value" id="stats-waiting">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Served:</span>
+                            <span class="stat-value" id="stats-served">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Avg. Wait Time:</span>
+                            <span class="stat-value" id="stats-avg-time">0 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Digital Queue System | <span id="date-time"></span></p>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
